@@ -1,0 +1,293 @@
+Tələbə ID: M2026201182
+agent
+2026-12-18T13:53:00+04:00
+Python 3.12.16
+Domen: fitnes (üzv, məşq, ziyarət); filiallar: ['Səbail', 'Xətai', 'Nəsimi']
+test_boundary_and_noop (test_scd.SCDTest.test_boundary_and_noop) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+01_monthly_branch.sql ['branch_name', 'month_start', 'visit_count', 'revenue'] [('Nəsimi', datetime.date(2026, 1, 1), 726, Decimal('37306.72')), ('Səbail', datetime.date(2026, 1, 1), 779, Decimal('37773.08')), ('Xətai', datetime.date(2026, 1, 1), 758, Decimal('38444.39')), ('Nəsimi', datetime.date(2026, 2, 1), 768, Decimal('36883.08')), ('Səbail', datetime.date(2026, 2, 1), 757, Decimal('34424.53'))]
+02_monthly_top3.sql ['month_start', 'item_id', 'title', 'quantity', 'revenue', 'place'] [(datetime.date(2026, 1, 1), 124, 'məşq_124', 44, Decimal('1019.48'), 1), (datetime.date(2026, 1, 1), 114, 'məşq_114', 39, Decimal('840.45'), 2), (datetime.date(2026, 1, 1), 271, 'məşq_271', 38, Decimal('1012.32'), 3), (datetime.date(2026, 2, 1), 85, 'məşq_85', 43, Decimal('513.85'), 1), (datetime.date(2026, 2, 1), 17, 'məşq_17', 41, Decimal('196.39'), 2)]
+03_monthly_growth.sql ['branch_name', 'month_start', 'revenue', 'previous_revenue', 'growth_pct'] [('Nəsimi', datetime.date(2026, 1, 1), Decimal('37306.72'), None, None), ('Nəsimi', datetime.date(2026, 2, 1), Decimal('36883.08'), Decimal('37306.72'), -1.14), ('Nəsimi', datetime.date(2026, 3, 1), Decimal('35459.26'), Decimal('36883.08'), -3.86), ('Nəsimi', datetime.date(2026, 4, 1), Decimal('35815.67'), Decimal('35459.26'), 1.01), ('Nəsimi', datetime.date(2026, 5, 1), Decimal('37214.16'), Decimal('35815.67'), 3.9)]
+04_unused_items.sql ['item_id', 'title', 'category', 'price'] []
+05_scd_comparison.sql ['branch_name', 'scd2_historical', 'scd1_current', 'difference'] [('Nəsimi', Decimal('426939.73'), Decimal('424027.11'), Decimal('-2912.62')), ('Səbail', Decimal('408139.51'), Decimal('411591.58'), Decimal('3452.07')), ('Xətai', Decimal('396099.05'), Decimal('395559.60'), Decimal('-539.45'))]
+06_most_changed_person.sql ['person_sk', 'person_id', 'name', 'branch_name', 'plan', 'valid_from', 'valid_to', 'is_current', 'change_count'] [(676, 644, 'üzv_644', 'Nəsimi', 'standart', datetime.date(2026, 1, 1), datetime.date(2026, 9, 1), False, 2), (677, 644, 'üzv_644', 'Nəsimi', 'premium', datetime.date(2026, 9, 1), datetime.date(2026, 10, 1), False, 2), (678, 644, 'üzv_644', 'Səbail', 'standart', datetime.date(2026, 10, 1), datetime.date(9999, 12, 31), True, 2)]
+{
+  "student_id": "M2026201182",
+  "domain": "fitnes",
+  "source": {
+    "raw_people": 800,
+    "raw_items": 300,
+    "raw_events": 25000,
+    "raw_changes": 52,
+    "start": "2026-01-01",
+    "end": "2026-11-28",
+    "branches": [
+      "Nəsimi",
+      "Səbail",
+      "Xətai"
+    ]
+  },
+  "counts": {
+    "dim_branch": 3,
+    "dim_date": 332,
+    "dim_item": 300,
+    "dim_person": 839,
+    "fact_visit": 25000
+  },
+  "scd": {
+    "raw_changes": 52,
+    "same_day_collapsed": 0,
+    "unchanged_skipped": 13,
+    "actual_versions_added": 39
+  },
+  "total_revenue": "1231178.29",
+  "query_stats": {
+    "01_monthly_branch": {
+      "rows": 33,
+      "trials_s": [
+        0.002312614000402391,
+        0.0024784229999568197,
+        0.0019524050003383309
+      ],
+      "mean_s": 0.002247814000232514,
+      "first_rows": [
+        [
+          "Nəsimi",
+          "2026-01-01",
+          726,
+          "37306.72"
+        ],
+        [
+          "Səbail",
+          "2026-01-01",
+          779,
+          "37773.08"
+        ],
+        [
+          "Xətai",
+          "2026-01-01",
+          758,
+          "38444.39"
+        ],
+        [
+          "Nəsimi",
+          "2026-02-01",
+          768,
+          "36883.08"
+        ],
+        [
+          "Səbail",
+          "2026-02-01",
+          757,
+          "34424.53"
+        ]
+      ]
+    },
+    "02_monthly_top3": {
+      "rows": 48,
+      "trials_s": [
+        0.007202766999398591,
+        0.005941931999586814,
+        0.0066711010003928095
+      ],
+      "mean_s": 0.006605266666459404,
+      "first_rows": [
+        [
+          "2026-01-01",
+          124,
+          "məşq_124",
+          44,
+          "1019.48",
+          1
+        ],
+        [
+          "2026-01-01",
+          114,
+          "məşq_114",
+          39,
+          "840.45",
+          2
+        ],
+        [
+          "2026-01-01",
+          271,
+          "məşq_271",
+          38,
+          "1012.32",
+          3
+        ],
+        [
+          "2026-02-01",
+          85,
+          "məşq_85",
+          43,
+          "513.85",
+          1
+        ],
+        [
+          "2026-02-01",
+          17,
+          "məşq_17",
+          41,
+          "196.39",
+          2
+        ]
+      ]
+    },
+    "03_monthly_growth": {
+      "rows": 33,
+      "trials_s": [
+        0.004433203000189678,
+        0.004459060999579378,
+        0.006526306999148801
+      ],
+      "mean_s": 0.005139523666305952,
+      "first_rows": [
+        [
+          "Nəsimi",
+          "2026-01-01",
+          "37306.72",
+          null,
+          null
+        ],
+        [
+          "Nəsimi",
+          "2026-02-01",
+          "36883.08",
+          "37306.72",
+          -1.14
+        ],
+        [
+          "Nəsimi",
+          "2026-03-01",
+          "35459.26",
+          "36883.08",
+          -3.86
+        ],
+        [
+          "Nəsimi",
+          "2026-04-01",
+          "35815.67",
+          "35459.26",
+          1.01
+        ],
+        [
+          "Nəsimi",
+          "2026-05-01",
+          "37214.16",
+          "35815.67",
+          3.9
+        ]
+      ]
+    },
+    "04_unused_items": {
+      "rows": 0,
+      "trials_s": [
+        0.001429261999874143,
+        0.0013599000003523543,
+        0.0013405820000116364
+      ],
+      "mean_s": 0.0013765813334127113,
+      "first_rows": []
+    },
+    "05_scd_comparison": {
+      "rows": 3,
+      "trials_s": [
+        0.0023357219997706125,
+        0.002517431000342185,
+        0.002718237999943085
+      ],
+      "mean_s": 0.0025237970000186274,
+      "first_rows": [
+        [
+          "Nəsimi",
+          "426939.73",
+          "424027.11",
+          "-2912.62"
+        ],
+        [
+          "Səbail",
+          "408139.51",
+          "411591.58",
+          "3452.07"
+        ],
+        [
+          "Xətai",
+          "396099.05",
+          "395559.60",
+          "-539.45"
+        ]
+      ]
+    },
+    "06_most_changed_person": {
+      "rows": 3,
+      "trials_s": [
+        0.002333990000806807,
+        0.0020381819995236583,
+        0.002245759000288672
+      ],
+      "mean_s": 0.002205977000206379,
+      "first_rows": [
+        [
+          676,
+          644,
+          "üzv_644",
+          "Nəsimi",
+          "standart",
+          "2026-01-01",
+          "2026-09-01",
+          false,
+          2
+        ],
+        [
+          677,
+          644,
+          "üzv_644",
+          "Nəsimi",
+          "premium",
+          "2026-09-01",
+          "2026-10-01",
+          false,
+          2
+        ],
+        [
+          678,
+          644,
+          "üzv_644",
+          "Səbail",
+          "standart",
+          "2026-10-01",
+          "9999-12-31",
+          true,
+          2
+        ]
+      ]
+    }
+  },
+  "index": {
+    "slowest": "02_monthly_top3",
+    "before_trials_s": [
+      0.005418339000243577,
+      0.005675338999935775,
+      0.0054426349997811485
+    ],
+    "after_trials_s": [
+      0.00610997999956453,
+      0.00613986499956809,
+      0.006822655000178202
+    ],
+    "before_mean_s": 0.005512104333320167,
+    "after_mean_s": 0.0063574999997702735
+  },
+  "injection": {
+    "test_input": "' OR 1=1 --",
+    "unsafe_rows": 3,
+    "safe_rows": 0,
+    "normal_rows": 1
+  }
+}
+PASS: all queries and SCD validity, local injection demonstration
