@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+/fitnes_*_2026201182.csv
+*.duckdb
+*.duckdb.wal
